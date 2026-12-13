@@ -1,0 +1,12 @@
+{
+  "domain": "koko_analytics",
+  "name": "Koko Analytics",
+  "codeowners": ["@lunarok"],
+  "config_flow": false,
+  "documentation": "https://github.com/lunarok/ha-koko-analytics",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/lunarok/ha-koko-analytics/issues",
+  "requirements": [],
+  "version": "0.0.1"
+}

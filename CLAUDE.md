@@ -1,0 +1,41 @@
+# Working on ha-koko-analytics
+
+Home Assistant custom integration (HACS) for WordPress sites running the
+Koko Analytics plugin. Domain: `koko_analytics`.
+
+## Rules
+
+- **Public repository, no personal context.** Never commit a real site name,
+  address, username, password or application password: not in code, tests,
+  fixtures, screenshots or docs. Use `example.com` and `blog.example.org`.
+  Fixtures use invented post titles and referrers.
+- **No links to Claude conversations.** No `claude.ai/code/...` URL and no
+  `Claude-Session:` line in commit messages, PR titles, PR bodies or release
+  notes. CI (`pr-rules.yml`) fails if one is found.
+- **Every PR bumps `version` in `custom_components/koko_analytics/manifest.json`**
+  (SemVer, above the latest `v*` tag). Merging the PR tags `v<version>` and
+  publishes a GitHub release with the PR title and body as notes, so write
+  the PR body as release notes. `0.0.x` and `-pre` versions are pre-releases.
+- Do not use the Koko Analytics logo or brand. The icon in `docs/brand/` is
+  original artwork; README says the project is not affiliated with ibericode.
+- Code, comments and README in English. Translations: `en` and `fr`.
+
+## Koko Analytics API
+
+- Supported: Koko Analytics **2.0 or later**. The REST namespace is still
+  `koko-analytics/v1` in 2.x.
+- Always send `start_date` and `end_date` (`YYYY-MM-DD`, site timezone).
+- `/realtime` counts the last 5 minutes by default: pass `since=-1 hour`.
+- `/totals` may return numbers as strings: cast to `int`.
+- `/posts` items with `post_id == 0` are plain paths (for example `/`).
+- Responses are cached 60 s by the plugin: never poll faster.
+
+## Layout and commands
+
+- `custom_components/koko_analytics/`: the integration; `brand/` holds the
+  PNG icons read by Home Assistant 2026.3+.
+- `docs/brand/`: SVG sources. PNGs are rendered from them (256 px high,
+  `@2x` at 512 px).
+- `tests/`: pytest with `pytest-homeassistant-custom-component`.
+- Lint: `ruff check . && ruff format --check .`; tests: `pytest`.
+- Python 3.14 (required by current Home Assistant).
