@@ -18,7 +18,19 @@ Koko Analytics plugin. Domain: `koko_analytics`.
   the PR body as release notes. `0.0.x` and `-pre` versions are pre-releases.
 - Do not use the Koko Analytics logo or brand. The icon in `docs/brand/` is
   original artwork; README says the project is not affiliated with ibericode.
-- Code, comments and README in English. Translations: `en` and `fr`.
+- Code and comments in English.
+- **Every PR keeps docs, notes and labels in English and French**
+  (`pr-rules.yml` checks it):
+  - `README.md` and `README.fr.md` change together;
+  - each PR that touches the integration or the card adds a version entry to
+    `CHANGELOG.md` and `CHANGELOG.fr.md`;
+  - the PR body is the release note: English first, then a `## Français`
+    section with the same content;
+  - built-in docs are translated too: `strings.json` = `translations/en.json`,
+    with `translations/fr.json` complete (`tests/test_translations.py`),
+    including config-flow `data_description`, action fields and errors;
+    every card and editor label and helper is in `frontend/src/localize.ts`
+    in `en` and `fr`.
 
 ## Koko Analytics API
 

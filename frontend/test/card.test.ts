@@ -164,3 +164,28 @@ describe("koko-analytics-card", () => {
     expect(await Card.getStubConfig(makeHass())).toEqual({ entry: "abc" });
   });
 });
+
+describe("koko-analytics-card-editor", () => {
+  it("labels and explains its fields in the user's language", async () => {
+    const editor = document.createElement("koko-analytics-card-editor") as HTMLElement & {
+      hass: HomeAssistant;
+      setConfig(config: object): void;
+      updateComplete: Promise<unknown>;
+    };
+    editor.hass = makeHass("fr");
+    editor.setConfig({ type: "custom:koko-analytics-card", entry: "abc" });
+    document.body.appendChild(editor);
+    await editor.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await editor.updateComplete;
+    const form = editor.shadowRoot!.querySelector("ha-form") as HTMLElement & {
+      schema: { name: string; selector?: { select?: { options: { label: string }[] } } }[];
+      computeLabel(schema: { name: string }): string;
+      computeHelper(schema: { name: string }): string | undefined;
+    };
+    expect(form.computeLabel({ name: "period" })).toBe("Période du graphique");
+    expect(form.computeHelper({ name: "title" })).toBe("Laisser vide pour utiliser le nom du site.");
+    expect(form.computeHelper({ name: "show_chart" })).toBeUndefined();
+    expect(form.schema[0].selector!.select!.options[0].label).toBe("Example Blog");
+  });
+});

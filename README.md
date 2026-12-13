@@ -1,5 +1,7 @@
 # Koko Analytics for Home Assistant
 
+**English** · [Français](README.fr.md)
+
 [![CI](https://github.com/lunarok/ha-koko-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/lunarok/ha-koko-analytics/actions/workflows/ci.yml)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 
@@ -27,6 +29,9 @@ plugin into Home Assistant: one device per site, set up from the UI.
 | Connection | Diagnostic: the site and its API answer |
 
 The `posts` and `referrers` lists are not stored in the recorder database.
+
+Home Assistant shows units (`visitors`, `pageviews`) in English whatever the
+language: Home Assistant does this to keep statistics stable.
 
 **Options:** update interval (1 to 60 minutes) and number of posts and
 referrers kept (1 to 100, default 10).
@@ -124,6 +129,10 @@ actions:
 4. In Home Assistant, go to *Settings → Devices & services → Add
    integration → Koko Analytics* and enter the site URL
    (`https://example.com`), the username and the application password.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/lunarok/ha-koko-analytics/releases).
 
 ## License and credits
 

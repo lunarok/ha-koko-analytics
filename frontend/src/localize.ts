@@ -29,6 +29,11 @@ const STRINGS = {
     max_items: "Items per list",
     days: "{days} days",
     card_description: "Visitors, pageviews, trends and top lists of a WordPress site.",
+    entry_helper: "A WordPress site added with the Koko Analytics integration.",
+    title_helper: "Leave empty to use the site name.",
+    period_helper: "Days shown in the chart.",
+    chart_type_helper: "Bars stack pageviews behind visitors; lines show both curves.",
+    max_items_helper: "Posts and referrers listed, from 1 to 20.",
   },
   fr: {
     today: "Aujourd'hui",
@@ -57,6 +62,11 @@ const STRINGS = {
     max_items: "Éléments par liste",
     days: "{days} jours",
     card_description: "Visiteurs, pages vues, tendances et classements d'un site WordPress.",
+    entry_helper: "Un site WordPress ajouté avec l'intégration Koko Analytics.",
+    title_helper: "Laisser vide pour utiliser le nom du site.",
+    period_helper: "Jours affichés dans le graphique.",
+    chart_type_helper: "Les barres superposent pages vues et visiteurs ; les courbes montrent les deux.",
+    max_items_helper: "Articles et référents listés, de 1 à 20.",
   },
 } as const;
 
