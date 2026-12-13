@@ -1,0 +1,166 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import "../src/koko-analytics-card";
+import type { KokoAnalyticsCard } from "../src/koko-analytics-card";
+import type { HassEntity, HomeAssistant, SiteStats } from "../src/types";
+
+const ENTITIES: Record<string, string> = {
+  visitors_today: "sensor.example_blog_visitors_today",
+  pageviews_today: "sensor.example_blog_pageviews_today",
+  visitors_7_days: "sensor.example_blog_visitors_7_days",
+  pageviews_7_days: "sensor.example_blog_pageviews_7_days",
+  visitors_30_days: "sensor.example_blog_visitors_30_days",
+  pageviews_30_days: "sensor.example_blog_pageviews_30_days",
+  pageviews_last_hour: "sensor.example_blog_pageviews_last_hour",
+  top_post: "sensor.example_blog_top_post_7_days",
+  top_referrer: "sensor.example_blog_top_referrer_7_days",
+};
+
+const STATS: SiteStats = {
+  title: "Example Blog",
+  url: "https://example.com",
+  site_date: "2026-12-13",
+  days: Array.from({ length: 30 }, (_, i) => ({
+    date: `2026-11-${String(i + 14).padStart(2, "0")}`.replace("2026-11-31", "2026-12-01"),
+    visitors: i + 1,
+    pageviews: 2 * (i + 1),
+  })),
+  entities: ENTITIES,
+};
+
+function entity(entity_id: string, state: string, attributes = {}): HassEntity {
+  return { entity_id, state, attributes, last_updated: "2026-12-13T09:00:00Z" };
+}
+
+function makeHass(language = "en", lastHour = "12"): HomeAssistant {
+  const states: Record<string, HassEntity> = {};
+  const add = (key: string, state: string, attributes = {}) => {
+    states[ENTITIES[key]] = entity(ENTITIES[key], state, attributes);
+  };
+  add("visitors_today", "60");
+  add("pageviews_today", "120");
+  add("visitors_7_days", "399", { change: 14 });
+  add("pageviews_7_days", "798", { change: -5.5 });
+  add("visitors_30_days", "1365", { change: 193.5 });
+  add("pageviews_30_days", "2730", { change: 0 });
+  add("pageviews_last_hour", lastHour);
+  add("top_post", "Example Blog", {
+    posts: [
+      { title: "Example Blog", url: "https://example.com/", visitors: 30, pageviews: 41 },
+      { title: "Growing tomatoes", url: "https://example.com/tomatoes/", visitors: 20, pageviews: 24 },
+    ],
+  });
+  add("top_referrer", "search.example.net", {
+    referrers: [
+      { referrer: "search.example.net", url: "https://search.example.net", visitors: 21, pageviews: 25 },
+    ],
+  });
+  return {
+    states,
+    language,
+    locale: { language },
+    callWS: vi.fn(async (msg: Record<string, unknown>) => {
+      if (msg.type === "koko_analytics/stats") return STATS;
+      return [{ entry_id: "abc", title: "Example Blog" }];
+    }) as HomeAssistant["callWS"],
+  };
+}
+
+async function mount(config: Record<string, unknown>, hass = makeHass()) {
+  const card = document.createElement("koko-analytics-card") as KokoAnalyticsCard;
+  card.setConfig({ type: "custom:koko-analytics-card", entry: "abc", ...config });
+  card.hass = hass;
+  document.body.appendChild(card);
+  await card.updateComplete;
+  // Wait for the websocket answer and the re-render.
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await card.updateComplete;
+  const chart = card.shadowRoot!.querySelector("koko-analytics-chart") as HTMLElement & {
+    updateComplete?: Promise<unknown>;
+  } | null;
+  await chart?.updateComplete;
+  return { card, hass, root: card.shadowRoot!, chart };
+}
+
+describe("koko-analytics-card", () => {
+  beforeEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  it("renders the header, key figures and trends", async () => {
+    const { root, hass } = await mount({});
+    expect(hass.callWS).toHaveBeenCalledWith({
+      type: "koko_analytics/stats",
+      entry_id: "abc",
+      days: 30,
+    });
+    expect(root.querySelector(".title")?.textContent).toBe("Example Blog");
+    expect(root.querySelector(".live")?.classList.contains("active")).toBe(true);
+    expect(root.querySelector(".live-count")?.textContent).toBe("12");
+
+    const text = (selector: string) =>
+      [...root.querySelectorAll(selector)].map((el) =>
+        el.textContent!.replace(/\s+/g, " ").trim(),
+      );
+    expect(text(".figure .value")).toEqual(["60", "399", "1,365"]);
+    expect(text(".figure .unit")[1]).toBe("visitors ▲ +14 %");
+    expect(root.querySelector(".trend.down")?.textContent).toContain("-5.5 %");
+    expect(root.querySelector(".trend.flat")).not.toBeNull();
+  });
+
+  it("draws one bar pair per day and shows a tooltip on hover", async () => {
+    const { chart } = await mount({ period: 30 });
+    const svgRoot = chart!.shadowRoot!;
+    expect(svgRoot.querySelectorAll("rect.bar.visitors")).toHaveLength(30);
+    expect(svgRoot.querySelectorAll("rect.bar.pageviews")).toHaveLength(30);
+
+    svgRoot.querySelectorAll("rect.hit")[29].dispatchEvent(new Event("mouseenter"));
+    await chart!.updateComplete;
+    const tooltip = svgRoot.querySelector(".tooltip")!.textContent!.replace(/\s+/g, " ");
+    expect(tooltip).toContain("30 visitors");
+    expect(tooltip).toContain("60 pageviews");
+  });
+
+  it("draws lines when asked", async () => {
+    const { chart } = await mount({ chart_type: "line" });
+    expect(chart!.shadowRoot!.querySelectorAll("polyline")).toHaveLength(2);
+    expect(chart!.shadowRoot!.querySelectorAll("rect.bar")).toHaveLength(0);
+  });
+
+  it("lists posts and referrers as links, limited by max_items", async () => {
+    const { root } = await mount({ max_items: 1 });
+    const rows = root.querySelectorAll("a.row");
+    expect(rows).toHaveLength(2);
+    expect(rows[0].getAttribute("href")).toBe("https://example.com/");
+    expect(rows[0].getAttribute("target")).toBe("_blank");
+    expect(rows[1].textContent).toContain("search.example.net");
+  });
+
+  it("hides sections and translates to French", async () => {
+    const { root } = await mount(
+      { show_chart: false, show_posts: false, title: "Mon blog" },
+      makeHass("fr", "0"),
+    );
+    expect(root.querySelector("koko-analytics-chart")).toBeNull();
+    expect(root.querySelector(".title")?.textContent).toBe("Mon blog");
+    expect(root.querySelector(".live")?.classList.contains("active")).toBe(false);
+    expect(root.textContent).toContain("Aujourd'hui");
+    expect(root.textContent).toContain("Principaux référents");
+    expect(root.textContent).not.toContain("Articles les plus lus");
+  });
+
+  it("asks for a site when none is configured", async () => {
+    const { root } = await mount({ entry: "" });
+    expect(root.textContent).toContain("Choose a Koko Analytics site");
+  });
+
+  it("registers itself in the card picker", () => {
+    expect(window.customCards?.some((card) => card.type === "koko-analytics-card")).toBe(true);
+  });
+
+  it("builds a stub config from the first site", async () => {
+    const Card = customElements.get("koko-analytics-card") as unknown as {
+      getStubConfig(hass: HomeAssistant): Promise<{ entry: string }>;
+    };
+    expect(await Card.getStubConfig(makeHass())).toEqual({ entry: "abc" });
+  });
+});

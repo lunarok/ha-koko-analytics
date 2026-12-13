@@ -9,3 +9,5 @@ htmlcov/
 node_modules/
 *.zip
 .DS_Store
+# Built by `npm run build` in frontend/, and by the release workflow.
+custom_components/koko_analytics/dist/

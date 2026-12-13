@@ -36,6 +36,20 @@ Koko Analytics plugin. Domain: `koko_analytics`.
 - Tests that fire a scheduled refresh must await
   `hass.async_block_till_done(wait_background_tasks=True)`.
 
+## Lovelace card
+
+- Source in `frontend/` (TypeScript + Lit, bundled by esbuild). The build
+  goes to `custom_components/koko_analytics/dist/`, which is git-ignored:
+  CI builds it to check it, and the release workflow builds it into the zip.
+- `frontend.py` serves it at `/koko_analytics_static/<content hash>/...`
+  and loads it with `add_extra_js_url`; `frontend`, `http` and
+  `websocket_api` are `after_dependencies`, so tests run without them.
+- The card reads live values from the sensors and the daily series from the
+  `koko_analytics/stats` websocket command, which also maps statistic keys
+  to entity ids. `koko_analytics/entries` feeds the editor.
+- Card commands: `cd frontend && npm ci && npm run typecheck && npm test &&
+  npm run build`.
+
 ## Layout and commands
 
 - `custom_components/koko_analytics/`: the integration; `brand/` holds the
