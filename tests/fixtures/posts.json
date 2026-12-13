@@ -1,0 +1,29 @@
+[
+  {
+    "path": "/",
+    "post_id": 0,
+    "label": "/",
+    "visitors": 30,
+    "pageviews": 41,
+    "post_permalink": "https://example.com/",
+    "post_title": "/"
+  },
+  {
+    "path": "/growing-tomatoes-on-a-balcony/",
+    "post_id": 12,
+    "label": "Growing tomatoes on a balcony",
+    "visitors": 20,
+    "pageviews": 24,
+    "post_permalink": "https://example.com/growing-tomatoes-on-a-balcony/",
+    "post_title": "Growing tomatoes on a balcony"
+  },
+  {
+    "path": "/a-week-of-sourdough/",
+    "post_id": 7,
+    "label": "A week of sourdough",
+    "visitors": 15,
+    "pageviews": 19,
+    "post_permalink": "https://example.com/a-week-of-sourdough/",
+    "post_title": "A week of sourdough"
+  }
+]
