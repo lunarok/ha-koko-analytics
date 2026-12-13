@@ -171,6 +171,66 @@
     },
     "update_failed": {
       "message": "Error while reading Koko Analytics statistics: {error}"
+    },
+    "site_not_found": {
+      "message": "No Koko Analytics site matches this site or device."
+    },
+    "site_not_loaded": {
+      "message": "The Koko Analytics site {site} is not loaded."
+    },
+    "invalid_range": {
+      "message": "The start date {start} is after the end date {end}."
+    }
+  },
+  "services": {
+    "get_stats": {
+      "name": "Get statistics",
+      "description": "Reads the statistics of a Koko Analytics site over any period, for automations and scripts.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Site",
+          "description": "The Koko Analytics site to read. Give the site or its device."
+        },
+        "device_id": {
+          "name": "Device",
+          "description": "The device of the site, instead of the site."
+        },
+        "start_date": {
+          "name": "Start date",
+          "description": "First day, in the site's timezone. Defaults to 6 days before the end date."
+        },
+        "end_date": {
+          "name": "End date",
+          "description": "Last day, included. Defaults to today."
+        },
+        "group": {
+          "name": "Group by",
+          "description": "One statistics row per day or per month."
+        },
+        "include": {
+          "name": "Include",
+          "description": "What to add to the daily or monthly rows."
+        },
+        "limit": {
+          "name": "Number of items",
+          "description": "How many posts and referrers to return."
+        }
+      }
+    }
+  },
+  "selector": {
+    "group": {
+      "options": {
+        "day": "Day",
+        "month": "Month"
+      }
+    },
+    "include": {
+      "options": {
+        "totals": "Totals",
+        "posts": "Top posts",
+        "referrers": "Top referrers"
+      }
     }
   }
 }

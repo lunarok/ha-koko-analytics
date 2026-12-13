@@ -59,10 +59,52 @@ show_referrers: true
 max_items: 5
 ```
 
+## Action: `koko_analytics.get_stats`
+
+Reads the statistics of a site over any period and returns them to the
+automation or script that called it.
+
+| Field | Default | Notes |
+|---|---|---|
+| `config_entry_id` or `device_id` | | The site, or its device |
+| `start_date`, `end_date` | last 7 days | Dates in the site's timezone, both included |
+| `group` | `day` | `day` or `month` |
+| `include` | `[totals]` | Any of `totals`, `posts`, `referrers` |
+| `limit` | 10 | Number of posts and referrers (1 to 100) |
+
+The response holds `site`, `url`, `start_date`, `end_date`, `group`, the
+`stats` rows (`date`, `visitors`, `pageviews`) and what `include` asked for.
+
+Weekly report every Monday morning:
+
+```yaml
+triggers:
+  - trigger: time
+    at: "08:00:00"
+conditions:
+  - condition: time
+    weekday: mon
+actions:
+  - action: koko_analytics.get_stats
+    data:
+      device_id: 0123456789abcdef0123456789abcdef
+      start_date: "{{ (now() - timedelta(days=7)).date() }}"
+      end_date: "{{ (now() - timedelta(days=1)).date() }}"
+      include: [totals, posts]
+      limit: 3
+    response_variable: report
+  - action: notify.notify
+    data:
+      title: "{{ report.site }}: last week"
+      message: >-
+        {{ report.totals.visitors }} visitors, {{ report.totals.pageviews }} pageviews.
+        Top posts: {{ report.posts | map(attribute='title') | join(', ') }}
+```
+
 ## Roadmap
 
-- **0.3:** `koko_analytics.get_stats` action, yesterday and month sensors,
-  more options.
+- Period comparison in the card.
+- Several sites in one card.
 
 ## Requirements
 

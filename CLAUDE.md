@@ -50,6 +50,12 @@ Koko Analytics plugin. Domain: `koko_analytics`.
 - Card commands: `cd frontend && npm ci && npm run typecheck && npm test &&
   npm run build`.
 
+## Action
+
+- `services.py`: `koko_analytics.get_stats` (`SupportsResponse.ONLY`),
+  targeted by `config_entry_id` or `device_id`; registered in `async_setup`.
+  Fields are described in `services.yaml` and translated in `strings.json`.
+
 ## Layout and commands
 
 - `custom_components/koko_analytics/`: the integration; `brand/` holds the
