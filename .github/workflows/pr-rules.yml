@@ -1,0 +1,45 @@
+name: PR rules
+
+# Separate from CI so that editing the PR title or body re-runs only these checks.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version bump
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Compare manifest version with the latest tag
+        run: |
+          latest="$(git tag --list 'v*' --sort=-v:refname | head -n 1)"
+          python .github/scripts/check_version.py custom_components/koko_analytics/manifest.json "$latest"
+
+  no-claude-links:
+    name: No Claude conversation links
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check PR title and body
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$PR_TITLE" | python .github/scripts/check_no_claude_links.py "PR title"
+          printf '%s\n' "$PR_BODY" | python .github/scripts/check_no_claude_links.py "PR body"
+      - name: Check commit messages
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git log --format='%H%n%B' "$BASE_SHA..$HEAD_SHA" | python .github/scripts/check_no_claude_links.py "Commit messages"

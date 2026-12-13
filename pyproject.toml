@@ -1,0 +1,21 @@
+[project]
+name = "ha-koko-analytics"
+description = "Home Assistant integration for the Koko Analytics WordPress plugin"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.14"
+dynamic = ["version"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF", "PT"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

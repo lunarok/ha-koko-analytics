@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 256" width="1140" height="256">
+  <!-- Original artwork for the ha-koko-analytics integration (GPL-3.0). Not the Koko Analytics logo. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f8a70"/>
+      <stop offset="1" stop-color="#0f5e66"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- ascending bars -->
+  <rect x="52" y="150" width="36" height="58" rx="10" fill="#ffffff" fill-opacity="0.85"/>
+  <rect x="110" y="118" width="36" height="90" rx="10" fill="#ffffff" fill-opacity="0.92"/>
+  <rect x="168" y="96" width="36" height="112" rx="10" fill="#ffffff"/>
+  <!-- palm sprout on the tallest bar -->
+  <g fill="#ffd166">
+    <path d="M186 100 C168 66 138 58 112 70 C140 66 162 80 180 104 Z"/>
+    <path d="M186 100 C194 64 218 46 244 52 C220 58 202 76 192 104 Z"/>
+    <path d="M186 100 C178 70 160 48 140 38 C168 42 190 64 194 100 Z"/>
+    <path d="M186 100 C200 80 222 76 240 86 C220 84 204 92 190 106 Z"/>
+  </g>
+  <circle cx="186" cy="98" r="7" fill="#8a5a2b"/>
+
+  <text x="284" y="164" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#f2f5f7">Koko</text>
+  <text x="600" y="164" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="104" font-weight="400" fill="#f2f5f7">Analytics</text>
+</svg>
