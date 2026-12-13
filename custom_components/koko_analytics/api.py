@@ -214,12 +214,17 @@ class KokoAnalyticsClient:
         name = str(index.get("name") or "").strip() or urlsplit(self.url).netloc
         return SiteInfo(name=name, timezone=_timezone(index), routes=routes)
 
-    async def async_get_stats(self, start: date, end: date) -> list[DayStats]:
-        """Daily visitors and pageviews, one item per day of the range."""
-        rows = await self._request(
-            f"{API_NAMESPACE}/stats",
-            {"start_date": start.isoformat(), "end_date": end.isoformat()},
-        )
+    async def async_get_stats(
+        self, start: date, end: date, *, monthly: bool = False
+    ) -> list[DayStats]:
+        """Visitors and pageviews per day (or per month, dated the 1st)."""
+        params: dict[str, Any] = {
+            "start_date": start.isoformat(),
+            "end_date": end.isoformat(),
+        }
+        if monthly:
+            params["monthly"] = "true"
+        rows = await self._request(f"{API_NAMESPACE}/stats", params)
         return [
             DayStats(
                 day=date.fromisoformat(str(row["date"])[:10]),

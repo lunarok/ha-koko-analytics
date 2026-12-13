@@ -17,6 +17,7 @@ from .api import KokoAnalyticsClient, KokoAuthError, KokoError, KokoForbiddenErr
 from .const import DOMAIN
 from .coordinator import KokoAnalyticsConfigEntry, KokoAnalyticsCoordinator
 from .frontend import async_register_card
+from .services import async_setup_services
 from .websocket import async_register_commands
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
@@ -27,8 +28,9 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the card commands once for all sites."""
+    """Register the card commands and the actions once for all sites."""
     async_register_commands(hass)
+    async_setup_services(hass)
     return True
 
 

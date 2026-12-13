@@ -1,0 +1,44 @@
+get_stats:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: koko_analytics
+    device_id:
+      selector:
+        device:
+          integration: koko_analytics
+    start_date:
+      example: "2026-12-01"
+      selector:
+        date:
+    end_date:
+      example: "2026-12-07"
+      selector:
+        date:
+    group:
+      default: day
+      selector:
+        select:
+          translation_key: group
+          options:
+            - day
+            - month
+    include:
+      default:
+        - totals
+      selector:
+        select:
+          translation_key: include
+          multiple: true
+          options:
+            - totals
+            - posts
+            - referrers
+    limit:
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box

@@ -171,6 +171,66 @@
     },
     "update_failed": {
       "message": "Erreur pendant la lecture des statistiques Koko Analytics : {error}"
+    },
+    "site_not_found": {
+      "message": "Aucun site Koko Analytics ne correspond à ce site ou à cet appareil."
+    },
+    "site_not_loaded": {
+      "message": "Le site Koko Analytics {site} n'est pas chargé."
+    },
+    "invalid_range": {
+      "message": "La date de début {start} est après la date de fin {end}."
+    }
+  },
+  "services": {
+    "get_stats": {
+      "name": "Obtenir les statistiques",
+      "description": "Lit les statistiques d'un site Koko Analytics sur une période au choix, pour les automatisations et les scripts.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Site",
+          "description": "Le site Koko Analytics à lire. Indiquez le site ou son appareil."
+        },
+        "device_id": {
+          "name": "Appareil",
+          "description": "L'appareil du site, à la place du site."
+        },
+        "start_date": {
+          "name": "Date de début",
+          "description": "Premier jour, dans le fuseau du site. Par défaut, 6 jours avant la date de fin."
+        },
+        "end_date": {
+          "name": "Date de fin",
+          "description": "Dernier jour, inclus. Par défaut, aujourd'hui."
+        },
+        "group": {
+          "name": "Regrouper par",
+          "description": "Une ligne de statistiques par jour ou par mois."
+        },
+        "include": {
+          "name": "Inclure",
+          "description": "Ce qu'il faut ajouter aux lignes par jour ou par mois."
+        },
+        "limit": {
+          "name": "Nombre d'éléments",
+          "description": "Combien d'articles et de référents renvoyer."
+        }
+      }
+    }
+  },
+  "selector": {
+    "group": {
+      "options": {
+        "day": "Jour",
+        "month": "Mois"
+      }
+    },
+    "include": {
+      "options": {
+        "totals": "Totaux",
+        "posts": "Articles les plus lus",
+        "referrers": "Principaux référents"
+      }
     }
   }
 }

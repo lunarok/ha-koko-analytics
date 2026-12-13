@@ -2,6 +2,14 @@ import { LitElement, html, nothing } from "lit";
 import { localize, type StringKey } from "./localize";
 import type { HomeAssistant, KokoCardConfig, SiteEntry } from "./types";
 
+const HELPERS = new Set([
+  "entry_helper",
+  "title_helper",
+  "period_helper",
+  "chart_type_helper",
+  "max_items_helper",
+]);
+
 /** Visual editor, built on Home Assistant's own ha-form. */
 export class KokoAnalyticsCardEditor extends LitElement {
   static properties = {
@@ -94,8 +102,14 @@ export class KokoAnalyticsCardEditor extends LitElement {
       .data=${data}
       .schema=${this._schema()}
       .computeLabel=${(schema: { name: string }) => localize(this.hass, schema.name as StringKey)}
+      .computeHelper=${(schema: { name: string }) => this._helper(schema.name)}
       @value-changed=${this._valueChanged}
     ></ha-form>`;
+  }
+
+  private _helper(name: string): string | undefined {
+    const key = `${name}_helper`;
+    return HELPERS.has(key) ? localize(this.hass, key as StringKey) : undefined;
   }
 
   private _valueChanged(event: CustomEvent) {
