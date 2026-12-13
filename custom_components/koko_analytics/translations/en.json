@@ -11,7 +11,7 @@
           "password": "Application password"
         },
         "data_description": {
-          "url": "Address of the WordPress site, for example https://example.com",
+          "url": "Address of the WordPress site, for example {example_url}",
           "public": "Tick only if the Koko Analytics dashboard of the site is public.",
           "username": "Account with the view_koko_analytics capability.",
           "password": "Create one in WordPress: Users → Profile → Application passwords. Not your login password."
@@ -37,7 +37,7 @@
           "password": "Application password"
         },
         "data_description": {
-          "url": "Address of the WordPress site, for example https://example.com",
+          "url": "Address of the WordPress site, for example {example_url}",
           "public": "Tick only if the Koko Analytics dashboard of the site is public.",
           "username": "Account with the view_koko_analytics capability.",
           "password": "Create one in WordPress: Users → Profile → Application passwords. Not your login password."

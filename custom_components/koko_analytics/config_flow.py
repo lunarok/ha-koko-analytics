@@ -60,6 +60,7 @@ ERRORS: tuple[tuple[type[KokoError], str], ...] = (
     (KokoConnectionError, "cannot_connect"),
 )
 
+EXAMPLE_URL = {"example_url": "https://example.com"}
 PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
@@ -129,7 +130,10 @@ class KokoAnalyticsConfigFlow(ConfigFlow, domain=DOMAIN):
                     title=site.name, data=self._entry_data(user_input)
                 )
         return self.async_show_form(
-            step_id="user", data_schema=_site_schema(user_input or {}), errors=errors
+            step_id="user",
+            data_schema=_site_schema(user_input or {}),
+            description_placeholders=EXAMPLE_URL,
+            errors=errors,
         )
 
     async def async_step_reauth(
@@ -184,6 +188,7 @@ class KokoAnalyticsConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="reconfigure",
             data_schema=_site_schema(user_input or entry.data),
+            description_placeholders=EXAMPLE_URL,
             errors=errors,
         )
 
