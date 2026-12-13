@@ -1,13 +1,17 @@
 """Fail if text read from stdin links to a Claude conversation.
 
-Rejects `claude.ai/code` URLs and `Claude-Session:` trailers, which must
-never appear in PR titles, PR bodies or commit messages of this repository.
+Rejects Claude conversation URLs (`claude.ai/code/<session or project>`) and
+`Claude-Session:` trailers, which must never appear in PR titles, PR bodies
+or commit messages of this repository. The bare product link
+`https://claude.ai/code` is not a conversation and is allowed.
 """
 
 import re
 import sys
 
-FORBIDDEN = re.compile(r"claude\.ai/code|^\s*Claude-Session:", re.IGNORECASE | re.M)
+FORBIDDEN = re.compile(
+    r"claude\.ai/code/[\w-]|^\s*Claude-Session:", re.IGNORECASE | re.MULTILINE
+)
 
 
 def main() -> int:
@@ -19,7 +23,7 @@ def main() -> int:
             print(f"::error::{label}, line {number}: link to a Claude conversation")
             found = True
     if found:
-        print("Remove claude.ai/code links and Claude-Session lines (see CLAUDE.md).")
+        print("Remove claude.ai/code/... links and Claude-Session lines (CLAUDE.md).")
         return 1
     print(f"{label}: no Claude conversation link found.")
     return 0

@@ -9,7 +9,7 @@ Koko Analytics plugin. Domain: `koko_analytics`.
   address, username, password or application password: not in code, tests,
   fixtures, screenshots or docs. Use `example.com` and `blog.example.org`.
   Fixtures use invented post titles and referrers.
-- **No links to Claude conversations.** No `claude.ai/code` URL and no
+- **No links to Claude conversations.** No `claude.ai/code/...` URL and no
   `Claude-Session:` line in commit messages, PR titles, PR bodies or release
   notes. CI (`pr-rules.yml`) fails if one is found.
 - **Every PR bumps `version` in `custom_components/koko_analytics/manifest.json`**
