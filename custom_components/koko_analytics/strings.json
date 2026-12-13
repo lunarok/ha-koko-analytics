@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a Koko Analytics site",
+        "description": "Requires Koko Analytics 2.0 or later on the WordPress site.",
+        "data": {
+          "url": "Site URL",
+          "public": "Public dashboard, no account",
+          "username": "WordPress username",
+          "password": "Application password"
+        },
+        "data_description": {
+          "url": "Address of the WordPress site, for example {example_url}",
+          "public": "Tick only if the Koko Analytics dashboard of the site is public.",
+          "username": "Account with the view_koko_analytics capability.",
+          "password": "Create one in WordPress: Users → Profile → Application passwords. Not your login password."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Application password refused",
+        "description": "The application password for {url} no longer works. Enter a new one.",
+        "data": {
+          "username": "WordPress username",
+          "password": "Application password"
+        },
+        "data_description": {
+          "password": "Create one in WordPress: Users → Profile → Application passwords. Not your login password."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the site settings",
+        "data": {
+          "url": "Site URL",
+          "public": "Public dashboard, no account",
+          "username": "WordPress username",
+          "password": "Application password"
+        },
+        "data_description": {
+          "url": "Address of the WordPress site, for example {example_url}",
+          "public": "Tick only if the Koko Analytics dashboard of the site is public.",
+          "username": "Account with the view_koko_analytics capability.",
+          "password": "Create one in WordPress: Users → Profile → Application passwords. Not your login password."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the site. Check the URL and that the site is online.",
+      "rest_unavailable": "The site answers, but its WordPress REST API (/wp-json) is disabled or blocked, for example by a security plugin.",
+      "koko_not_found": "Koko Analytics is not installed or not active on this site.",
+      "invalid_auth": "Username or application password refused.",
+      "forbidden": "This account cannot view the statistics: it needs the view_koko_analytics capability.",
+      "unsupported_version": "Koko Analytics is too old: version 2.0 or later is required.",
+      "credentials_required": "Enter a username and an application password, or tick the public dashboard box.",
+      "unknown": "Unexpected error, see the logs."
+    },
+    "abort": {
+      "already_configured": "This site is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "reconfigure_successful": "The site was updated.",
+      "wrong_site": "This URL points to another site. Add it as a new site instead."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Koko Analytics options",
+        "data": {
+          "scan_interval_minutes": "Update interval",
+          "max_items": "Posts and referrers to keep"
+        },
+        "data_description": {
+          "scan_interval_minutes": "In minutes, 1 to 60. Koko caches its answers for 60 seconds.",
+          "max_items": "From 1 to 100."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "visitors_today": {
+        "name": "Visitors today",
+        "unit_of_measurement": "visitors"
+      },
+      "pageviews_today": {
+        "name": "Pageviews today",
+        "unit_of_measurement": "pageviews"
+      },
+      "visitors_yesterday": {
+        "name": "Visitors yesterday",
+        "unit_of_measurement": "visitors"
+      },
+      "pageviews_yesterday": {
+        "name": "Pageviews yesterday",
+        "unit_of_measurement": "pageviews"
+      },
+      "visitors_7_days": {
+        "name": "Visitors 7 days",
+        "unit_of_measurement": "visitors",
+        "state_attributes": {
+          "change": {
+            "name": "Change vs previous period"
+          }
+        }
+      },
+      "pageviews_7_days": {
+        "name": "Pageviews 7 days",
+        "unit_of_measurement": "pageviews",
+        "state_attributes": {
+          "change": {
+            "name": "Change vs previous period"
+          }
+        }
+      },
+      "visitors_30_days": {
+        "name": "Visitors 30 days",
+        "unit_of_measurement": "visitors",
+        "state_attributes": {
+          "change": {
+            "name": "Change vs previous period"
+          }
+        }
+      },
+      "pageviews_30_days": {
+        "name": "Pageviews 30 days",
+        "unit_of_measurement": "pageviews",
+        "state_attributes": {
+          "change": {
+            "name": "Change vs previous period"
+          }
+        }
+      },
+      "visitors_this_month": {
+        "name": "Visitors this month",
+        "unit_of_measurement": "visitors"
+      },
+      "pageviews_this_month": {
+        "name": "Pageviews this month",
+        "unit_of_measurement": "pageviews"
+      },
+      "pageviews_last_hour": {
+        "name": "Pageviews last hour",
+        "unit_of_measurement": "pageviews"
+      },
+      "top_post": {
+        "name": "Top post (7 days)",
+        "state_attributes": {
+          "posts": {
+            "name": "Posts"
+          }
+        }
+      },
+      "top_referrer": {
+        "name": "Top referrer (7 days)",
+        "state_attributes": {
+          "referrers": {
+            "name": "Referrers"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Koko Analytics refused the credentials."
+    },
+    "update_failed": {
+      "message": "Error while reading Koko Analytics statistics: {error}"
+    }
+  }
+}

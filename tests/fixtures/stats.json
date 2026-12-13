@@ -1,0 +1,302 @@
+[
+  {
+    "date": "2026-10-15",
+    "visitors": 1,
+    "pageviews": 2
+  },
+  {
+    "date": "2026-10-16",
+    "visitors": 2,
+    "pageviews": 4
+  },
+  {
+    "date": "2026-10-17",
+    "visitors": 3,
+    "pageviews": 6
+  },
+  {
+    "date": "2026-10-18",
+    "visitors": 4,
+    "pageviews": 8
+  },
+  {
+    "date": "2026-10-19",
+    "visitors": 5,
+    "pageviews": 10
+  },
+  {
+    "date": "2026-10-20",
+    "visitors": 6,
+    "pageviews": 12
+  },
+  {
+    "date": "2026-10-21",
+    "visitors": 7,
+    "pageviews": 14
+  },
+  {
+    "date": "2026-10-22",
+    "visitors": 8,
+    "pageviews": 16
+  },
+  {
+    "date": "2026-10-23",
+    "visitors": 9,
+    "pageviews": 18
+  },
+  {
+    "date": "2026-10-24",
+    "visitors": 10,
+    "pageviews": 20
+  },
+  {
+    "date": "2026-10-25",
+    "visitors": 11,
+    "pageviews": 22
+  },
+  {
+    "date": "2026-10-26",
+    "visitors": 12,
+    "pageviews": 24
+  },
+  {
+    "date": "2026-10-27",
+    "visitors": 13,
+    "pageviews": 26
+  },
+  {
+    "date": "2026-10-28",
+    "visitors": 14,
+    "pageviews": 28
+  },
+  {
+    "date": "2026-10-29",
+    "visitors": 15,
+    "pageviews": 30
+  },
+  {
+    "date": "2026-10-30",
+    "visitors": 16,
+    "pageviews": 32
+  },
+  {
+    "date": "2026-10-31",
+    "visitors": 17,
+    "pageviews": 34
+  },
+  {
+    "date": "2026-11-01",
+    "visitors": 18,
+    "pageviews": 36
+  },
+  {
+    "date": "2026-11-02",
+    "visitors": 19,
+    "pageviews": 38
+  },
+  {
+    "date": "2026-11-03",
+    "visitors": 20,
+    "pageviews": 40
+  },
+  {
+    "date": "2026-11-04",
+    "visitors": 21,
+    "pageviews": 42
+  },
+  {
+    "date": "2026-11-05",
+    "visitors": 22,
+    "pageviews": 44
+  },
+  {
+    "date": "2026-11-06",
+    "visitors": 23,
+    "pageviews": 46
+  },
+  {
+    "date": "2026-11-07",
+    "visitors": 24,
+    "pageviews": 48
+  },
+  {
+    "date": "2026-11-08",
+    "visitors": 25,
+    "pageviews": 50
+  },
+  {
+    "date": "2026-11-09",
+    "visitors": 26,
+    "pageviews": 52
+  },
+  {
+    "date": "2026-11-10",
+    "visitors": 27,
+    "pageviews": 54
+  },
+  {
+    "date": "2026-11-11",
+    "visitors": 28,
+    "pageviews": 56
+  },
+  {
+    "date": "2026-11-12",
+    "visitors": 29,
+    "pageviews": 58
+  },
+  {
+    "date": "2026-11-13",
+    "visitors": 30,
+    "pageviews": 60
+  },
+  {
+    "date": "2026-11-14",
+    "visitors": 31,
+    "pageviews": 62
+  },
+  {
+    "date": "2026-11-15",
+    "visitors": 32,
+    "pageviews": 64
+  },
+  {
+    "date": "2026-11-16",
+    "visitors": 33,
+    "pageviews": 66
+  },
+  {
+    "date": "2026-11-17",
+    "visitors": 34,
+    "pageviews": 68
+  },
+  {
+    "date": "2026-11-18",
+    "visitors": 35,
+    "pageviews": 70
+  },
+  {
+    "date": "2026-11-19",
+    "visitors": 36,
+    "pageviews": 72
+  },
+  {
+    "date": "2026-11-20",
+    "visitors": 37,
+    "pageviews": 74
+  },
+  {
+    "date": "2026-11-21",
+    "visitors": 38,
+    "pageviews": 76
+  },
+  {
+    "date": "2026-11-22",
+    "visitors": 39,
+    "pageviews": 78
+  },
+  {
+    "date": "2026-11-23",
+    "visitors": 40,
+    "pageviews": 80
+  },
+  {
+    "date": "2026-11-24",
+    "visitors": 41,
+    "pageviews": 82
+  },
+  {
+    "date": "2026-11-25",
+    "visitors": 42,
+    "pageviews": 84
+  },
+  {
+    "date": "2026-11-26",
+    "visitors": 43,
+    "pageviews": 86
+  },
+  {
+    "date": "2026-11-27",
+    "visitors": 44,
+    "pageviews": 88
+  },
+  {
+    "date": "2026-11-28",
+    "visitors": 45,
+    "pageviews": 90
+  },
+  {
+    "date": "2026-11-29",
+    "visitors": 46,
+    "pageviews": 92
+  },
+  {
+    "date": "2026-11-30",
+    "visitors": 47,
+    "pageviews": 94
+  },
+  {
+    "date": "2026-12-01",
+    "visitors": 48,
+    "pageviews": 96
+  },
+  {
+    "date": "2026-12-02",
+    "visitors": 49,
+    "pageviews": 98
+  },
+  {
+    "date": "2026-12-03",
+    "visitors": 50,
+    "pageviews": 100
+  },
+  {
+    "date": "2026-12-04",
+    "visitors": 51,
+    "pageviews": 102
+  },
+  {
+    "date": "2026-12-05",
+    "visitors": 52,
+    "pageviews": 104
+  },
+  {
+    "date": "2026-12-06",
+    "visitors": 53,
+    "pageviews": 106
+  },
+  {
+    "date": "2026-12-07",
+    "visitors": 54,
+    "pageviews": 108
+  },
+  {
+    "date": "2026-12-08",
+    "visitors": 55,
+    "pageviews": 110
+  },
+  {
+    "date": "2026-12-09",
+    "visitors": 56,
+    "pageviews": 112
+  },
+  {
+    "date": "2026-12-10",
+    "visitors": 57,
+    "pageviews": 114
+  },
+  {
+    "date": "2026-12-11",
+    "visitors": 58,
+    "pageviews": 116
+  },
+  {
+    "date": "2026-12-12",
+    "visitors": 59,
+    "pageviews": 118
+  },
+  {
+    "date": "2026-12-13",
+    "visitors": 60,
+    "pageviews": 120
+  }
+]

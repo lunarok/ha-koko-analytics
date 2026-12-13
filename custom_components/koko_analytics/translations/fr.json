@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter un site Koko Analytics",
+        "description": "Nécessite Koko Analytics 2.0 ou plus récent sur le site WordPress.",
+        "data": {
+          "url": "Adresse du site",
+          "public": "Tableau de bord public, sans compte",
+          "username": "Nom d'utilisateur WordPress",
+          "password": "Mot de passe d'application"
+        },
+        "data_description": {
+          "url": "Adresse du site WordPress, par exemple {example_url}",
+          "public": "À cocher seulement si le tableau de bord Koko Analytics du site est public.",
+          "username": "Compte ayant la capacité view_koko_analytics.",
+          "password": "À créer dans WordPress : Utilisateurs → Profil → Mots de passe d'application. Pas votre mot de passe de connexion."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Mot de passe d'application refusé",
+        "description": "Le mot de passe d'application de {url} ne fonctionne plus. Saisissez-en un nouveau.",
+        "data": {
+          "username": "Nom d'utilisateur WordPress",
+          "password": "Mot de passe d'application"
+        },
+        "data_description": {
+          "password": "À créer dans WordPress : Utilisateurs → Profil → Mots de passe d'application. Pas votre mot de passe de connexion."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier les réglages du site",
+        "data": {
+          "url": "Adresse du site",
+          "public": "Tableau de bord public, sans compte",
+          "username": "Nom d'utilisateur WordPress",
+          "password": "Mot de passe d'application"
+        },
+        "data_description": {
+          "url": "Adresse du site WordPress, par exemple {example_url}",
+          "public": "À cocher seulement si le tableau de bord Koko Analytics du site est public.",
+          "username": "Compte ayant la capacité view_koko_analytics.",
+          "password": "À créer dans WordPress : Utilisateurs → Profil → Mots de passe d'application. Pas votre mot de passe de connexion."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Site injoignable. Vérifiez l'adresse et que le site est en ligne.",
+      "rest_unavailable": "Le site répond, mais son API REST WordPress (/wp-json) est désactivée ou bloquée, par exemple par une extension de sécurité.",
+      "koko_not_found": "Koko Analytics n'est pas installé ou pas activé sur ce site.",
+      "invalid_auth": "Nom d'utilisateur ou mot de passe d'application refusé.",
+      "forbidden": "Ce compte ne peut pas voir les statistiques : il lui faut la capacité view_koko_analytics.",
+      "unsupported_version": "Koko Analytics est trop ancien : la version 2.0 ou plus récente est requise.",
+      "credentials_required": "Saisissez un nom d'utilisateur et un mot de passe d'application, ou cochez la case du tableau de bord public.",
+      "unknown": "Erreur inattendue, voir les journaux."
+    },
+    "abort": {
+      "already_configured": "Ce site est déjà configuré.",
+      "reauth_successful": "Réauthentification réussie.",
+      "reconfigure_successful": "Le site a été mis à jour.",
+      "wrong_site": "Cette adresse désigne un autre site. Ajoutez-le plutôt comme un nouveau site."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de Koko Analytics",
+        "data": {
+          "scan_interval_minutes": "Fréquence de mise à jour",
+          "max_items": "Nombre d'articles et de référents gardés"
+        },
+        "data_description": {
+          "scan_interval_minutes": "En minutes, de 1 à 60. Koko garde ses réponses en cache 60 secondes.",
+          "max_items": "De 1 à 100."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "visitors_today": {
+        "name": "Visiteurs aujourd'hui",
+        "unit_of_measurement": "visiteurs"
+      },
+      "pageviews_today": {
+        "name": "Pages vues aujourd'hui",
+        "unit_of_measurement": "pages vues"
+      },
+      "visitors_yesterday": {
+        "name": "Visiteurs hier",
+        "unit_of_measurement": "visiteurs"
+      },
+      "pageviews_yesterday": {
+        "name": "Pages vues hier",
+        "unit_of_measurement": "pages vues"
+      },
+      "visitors_7_days": {
+        "name": "Visiteurs 7 jours",
+        "unit_of_measurement": "visiteurs",
+        "state_attributes": {
+          "change": {
+            "name": "Variation par rapport à la période précédente"
+          }
+        }
+      },
+      "pageviews_7_days": {
+        "name": "Pages vues 7 jours",
+        "unit_of_measurement": "pages vues",
+        "state_attributes": {
+          "change": {
+            "name": "Variation par rapport à la période précédente"
+          }
+        }
+      },
+      "visitors_30_days": {
+        "name": "Visiteurs 30 jours",
+        "unit_of_measurement": "visiteurs",
+        "state_attributes": {
+          "change": {
+            "name": "Variation par rapport à la période précédente"
+          }
+        }
+      },
+      "pageviews_30_days": {
+        "name": "Pages vues 30 jours",
+        "unit_of_measurement": "pages vues",
+        "state_attributes": {
+          "change": {
+            "name": "Variation par rapport à la période précédente"
+          }
+        }
+      },
+      "visitors_this_month": {
+        "name": "Visiteurs ce mois-ci",
+        "unit_of_measurement": "visiteurs"
+      },
+      "pageviews_this_month": {
+        "name": "Pages vues ce mois-ci",
+        "unit_of_measurement": "pages vues"
+      },
+      "pageviews_last_hour": {
+        "name": "Pages vues dernière heure",
+        "unit_of_measurement": "pages vues"
+      },
+      "top_post": {
+        "name": "Article le plus lu (7 jours)",
+        "state_attributes": {
+          "posts": {
+            "name": "Articles"
+          }
+        }
+      },
+      "top_referrer": {
+        "name": "Principal référent (7 jours)",
+        "state_attributes": {
+          "referrers": {
+            "name": "Référents"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connexion"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Koko Analytics a refusé les identifiants."
+    },
+    "update_failed": {
+      "message": "Erreur pendant la lecture des statistiques Koko Analytics : {error}"
+    }
+  }
+}

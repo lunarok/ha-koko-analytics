@@ -1,0 +1,20 @@
+[
+  {
+    "id": 3,
+    "value": "search.example.net",
+    "hits": "25",
+    "unique_hits": "21",
+    "url": "search.example.net",
+    "pageviews": "25",
+    "visitors": "21"
+  },
+  {
+    "id": 5,
+    "value": "github.com/example/project",
+    "hits": "8",
+    "unique_hits": "6",
+    "url": "github.com/example/project",
+    "pageviews": "8",
+    "visitors": "6"
+  }
+]

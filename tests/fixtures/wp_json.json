@@ -1,0 +1,57 @@
+{
+  "name": "Example Blog",
+  "description": "Just another WordPress site",
+  "url": "https://example.com",
+  "home": "https://example.com",
+  "gmt_offset": 1,
+  "timezone_string": "Europe/Paris",
+  "namespaces": [
+    "oembed/1.0",
+    "koko-analytics/v1",
+    "wp/v2"
+  ],
+  "routes": {
+    "/koko-analytics/v1": {
+      "namespace": "koko-analytics/v1",
+      "methods": [
+        "GET"
+      ]
+    },
+    "/koko-analytics/v1/stats": {
+      "namespace": "koko-analytics/v1",
+      "methods": [
+        "GET"
+      ]
+    },
+    "/koko-analytics/v1/totals": {
+      "namespace": "koko-analytics/v1",
+      "methods": [
+        "GET"
+      ]
+    },
+    "/koko-analytics/v1/posts": {
+      "namespace": "koko-analytics/v1",
+      "methods": [
+        "GET"
+      ]
+    },
+    "/koko-analytics/v1/referrers": {
+      "namespace": "koko-analytics/v1",
+      "methods": [
+        "GET"
+      ]
+    },
+    "/koko-analytics/v1/realtime": {
+      "namespace": "koko-analytics/v1",
+      "methods": [
+        "GET"
+      ]
+    },
+    "/wp/v2/posts": {
+      "namespace": "wp/v2",
+      "methods": [
+        "GET"
+      ]
+    }
+  }
+}

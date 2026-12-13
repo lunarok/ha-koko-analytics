@@ -7,14 +7,32 @@ A Home Assistant integration that brings the statistics of WordPress sites
 using the [Koko Analytics](https://wordpress.org/plugins/koko-analytics/)
 plugin into Home Assistant: one device per site, set up from the UI.
 
-> **Status: early development.** Version 0.0.x only sets up the project.
-> The first usable release will be 0.1.
+## Features
 
-## Planned features
+- Set up from the UI, one device per site, with a WordPress application
+  password or anonymously for a public dashboard.
+- Re-authentication when the application password is revoked, and
+  reconfiguration of the URL and account.
+- One grouped update per site (4 API calls), every 5 minutes by default.
 
-- **0.1:** UI setup with a WordPress application password, sensors for
-  today, 7 days, 30 days and the last hour, top post and top referrer,
-  connectivity sensor, diagnostics.
+| Entity | Notes |
+|---|---|
+| Visitors today, Pageviews today | `total_increasing`, reset at midnight in the site's timezone |
+| Visitors 7 days, Pageviews 7 days | `change` attribute: % versus the previous 7 days |
+| Visitors 30 days, Pageviews 30 days | `change` attribute: % versus the previous 30 days |
+| Pageviews last hour | Realtime count from Koko Analytics |
+| Top post (7 days) | Title; `posts` attribute lists `title`, `url`, `visitors`, `pageviews` |
+| Top referrer (7 days) | Domain; `referrers` attribute lists `referrer`, `url`, `visitors`, `pageviews` |
+| Visitors/Pageviews yesterday, this month | Disabled by default |
+| Connection | Diagnostic: the site and its API answer |
+
+The `posts` and `referrers` lists are not stored in the recorder database.
+
+**Options:** update interval (1 to 60 minutes) and number of posts and
+referrers kept (1 to 100, default 10).
+
+## Roadmap
+
 - **0.2:** a built-in Lovelace card (key figures, trends, chart, top lists).
 - **0.3:** `koko_analytics.get_stats` action, yesterday and month sensors,
   more options.
@@ -32,6 +50,11 @@ plugin into Home Assistant: one device per site, set up from the UI.
 1. In HACS, add `https://github.com/lunarok/ha-koko-analytics` as a custom
    repository of type *Integration*.
 2. Install **Koko Analytics** and restart Home Assistant.
+3. In WordPress, create an application password: *Users → Profile →
+   Application passwords*. Use an account that can view the analytics.
+4. In Home Assistant, go to *Settings → Devices & services → Add
+   integration → Koko Analytics* and enter the site URL
+   (`https://example.com`), the username and the application password.
 
 ## License and credits
 
