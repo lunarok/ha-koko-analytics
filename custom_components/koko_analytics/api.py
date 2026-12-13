@@ -294,9 +294,13 @@ class KokoAnalyticsClient:
         return referrers
 
     async def async_get_realtime(self, since: datetime) -> int:
-        """Pageviews recorded since a moment (the plugin defaults to 5 min)."""
+        """Pageviews recorded since a moment (the plugin defaults to 5 min).
+
+        The plugin validates `since` with PHP strtotime(), which rejects a bare
+        Unix timestamp (HTTP 400) but accepts the "@<timestamp>" form.
+        """
         body = await self._request(
-            f"{API_NAMESPACE}/realtime", {"since": int(since.timestamp())}
+            f"{API_NAMESPACE}/realtime", {"since": f"@{int(since.timestamp())}"}
         )
         return _int(body)
 
