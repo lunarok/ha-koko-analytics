@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import html
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone, tzinfo
@@ -255,7 +256,8 @@ class KokoAnalyticsClient:
             path = str(row["path"])
             posts.append(
                 PostStats(
-                    title=str(row.get("label") or path),
+                    # WordPress titles come HTML-encoded (&rsquo;, &amp;...).
+                    title=html.unescape(str(row.get("label") or path)),
                     url=str(row.get("post_permalink") or f"{self.url}{path}"),
                     path=path,
                     post_id=_int(row.get("post_id")),

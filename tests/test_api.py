@@ -68,6 +68,7 @@ async def test_reads_every_route(
     posts = await client.async_get_posts(DAY, DAY, 3)
     assert posts[1].title == "Growing tomatoes on a balcony"
     assert posts[0].path == "/"
+    assert posts[2].title == "A week of sourdough & rye\u2019s secrets"
 
     referrers = await client.async_get_referrers(DAY, DAY, 3)
     assert referrers[0].url == "https://search.example.net"
