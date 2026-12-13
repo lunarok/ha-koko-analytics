@@ -79,8 +79,9 @@ async def test_reads_every_route(
     queries = {str(call[1].path): call[1].query for call in koko.mock_calls}
     assert queries["/wp-json/koko-analytics/v1/stats"]["start_date"] == "2026-10-15"
     assert queries["/wp-json/koko-analytics/v1/posts"]["limit"] == "3"
-    assert queries["/wp-json/koko-analytics/v1/realtime"]["since"] == str(
-        int(since.timestamp())
+    # strtotime() in the plugin rejects a bare timestamp: send "@<timestamp>".
+    assert queries["/wp-json/koko-analytics/v1/realtime"]["since"] == (
+        f"@{int(since.timestamp())}"
     )
     assert set(client.call_stats.durations_ms) >= {"/", "koko-analytics/v1/stats"}
 

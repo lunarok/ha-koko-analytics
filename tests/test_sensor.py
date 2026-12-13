@@ -178,3 +178,25 @@ async def test_unload(hass: HomeAssistant, frozen_now, koko, config_entry) -> No
     await _setup(hass, config_entry)
     assert await hass.config_entries.async_unload(config_entry.entry_id)
     assert config_entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_realtime_failure_keeps_other_sensors(
+    hass: HomeAssistant,
+    frozen_now,
+    aioclient_mock: AiohttpClientMocker,
+    config_entry: MockConfigEntry,
+) -> None:
+    """A /realtime error only leaves the last-hour sensor unknown."""
+    mock_site(aioclient_mock)
+    aioclient_mock._mocks = [
+        mock for mock in aioclient_mock._mocks if "realtime" not in str(mock._url)
+    ]
+    aioclient_mock.get(
+        "https://example.com/wp-json/koko-analytics/v1/realtime",
+        status=400,
+        json={"code": "rest_invalid_param"},
+    )
+    await _setup(hass, config_entry)
+    assert config_entry.state is ConfigEntryState.LOADED
+    assert hass.states.get("sensor.example_blog_visitors_today").state == "60"
+    assert hass.states.get("sensor.example_blog_pageviews_last_hour").state == "unknown"

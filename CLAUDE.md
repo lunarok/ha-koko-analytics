@@ -25,8 +25,9 @@ Koko Analytics plugin. Domain: `koko_analytics`.
 - Supported: Koko Analytics **2.0 or later**. The REST namespace is still
   `koko-analytics/v1` in 2.x.
 - Always send `start_date` and `end_date` (`YYYY-MM-DD`, site timezone).
-- `/realtime` counts the last 5 minutes by default: pass `since` (a Unix
-  timestamp one hour ago).
+- `/realtime` counts the last 5 minutes by default: pass `since` as
+  `@<unix timestamp>`: the plugin's strtotime() check rejects a bare number
+  (HTTP 400). A realtime failure must not fail the whole update.
 - `/totals` may return numbers as strings: cast to `int`.
 - `/posts` items with `post_id == 0` are plain paths (for example `/`).
 - Responses are cached 60 s by the plugin: never poll faster.

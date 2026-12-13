@@ -58,7 +58,7 @@ class KokoAnalyticsData:
     last_7_days: PeriodTotals
     last_30_days: PeriodTotals
     this_month: PeriodTotals
-    pageviews_last_hour: int
+    pageviews_last_hour: int | None
     posts: list[PostStats]
     referrers: list[ReferrerStats]
     daily: list[DayStats]
@@ -97,7 +97,7 @@ def _period(days: list[DayStats], today: date, length: int) -> PeriodTotals:
 def summarize(
     days: list[DayStats],
     today: date,
-    pageviews_last_hour: int,
+    pageviews_last_hour: int | None,
     posts: list[PostStats],
     referrers: list[ReferrerStats],
 ) -> KokoAnalyticsData:
@@ -153,6 +153,17 @@ class KokoAnalyticsCoordinator(DataUpdateCoordinator[KokoAnalyticsData]):
         """Current time in the site timezone (Koko dates follow it)."""
         return dt_util.utcnow().astimezone(self.site.timezone)
 
+    async def _async_get_realtime(self, since: datetime) -> int | None:
+        """Realtime count; its failure must not hide the other statistics."""
+        try:
+            return await self.client.async_get_realtime(since)
+        except KokoAuthError, KokoForbiddenError:
+            raise
+        except KokoError as err:
+            self.client.call_stats.last_error = repr(err)
+            _LOGGER.warning("Realtime pageviews unavailable: %s", err)
+            return None
+
     async def _async_update_data(self) -> KokoAnalyticsData:
         now = self.site_now()
         today = now.date()
@@ -164,7 +175,7 @@ class KokoAnalyticsCoordinator(DataUpdateCoordinator[KokoAnalyticsData]):
                 ),
                 self.client.async_get_posts(top_start, today, self.max_items),
                 self.client.async_get_referrers(top_start, today, self.max_items),
-                self.client.async_get_realtime(now - timedelta(hours=1)),
+                self._async_get_realtime(now - timedelta(hours=1)),
             )
         except (KokoAuthError, KokoForbiddenError) as err:
             self.client.call_stats.last_error = repr(err)
