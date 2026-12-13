@@ -31,9 +31,36 @@ The `posts` and `referrers` lists are not stored in the recorder database.
 **Options:** update interval (1 to 60 minutes) and number of posts and
 referrers kept (1 to 100, default 10).
 
+## Lovelace card
+
+![Koko Analytics card](docs/card.png)
+
+The integration ships its own card: nothing to add to your dashboard
+resources. Edit a dashboard, choose *Add card* and pick **Koko Analytics**,
+then choose the site in the visual editor.
+
+- Header with the site name and the pageviews of the last hour (the dot
+  pulses when there are some).
+- Visitors and pageviews today, over 7 days and over 30 days, with the
+  change versus the previous period.
+- Chart of the last 7, 30 or 90 days, in bars or lines, with a tooltip.
+- Top posts and top referrers, linked to the post or the referrer.
+- Follows the Home Assistant theme, dark mode included; English and French.
+
+```yaml
+type: custom:koko-analytics-card
+entry: 01JEXAMPLEENTRYID       # set by the visual editor
+title: My blog                 # optional, defaults to the site name
+period: 30                     # 7, 30 or 90
+chart_type: bar                # bar or line
+show_chart: true
+show_posts: true
+show_referrers: true
+max_items: 5
+```
+
 ## Roadmap
 
-- **0.2:** a built-in Lovelace card (key figures, trends, chart, top lists).
 - **0.3:** `koko_analytics.get_stats` action, yesterday and month sensors,
   more options.
 
