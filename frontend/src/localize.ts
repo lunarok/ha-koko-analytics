@@ -16,11 +16,17 @@ const STRINGS = {
     loading: "Loading…",
     change: "vs previous period",
     chart_title: "Last {days} days",
+    vs_previous: "vs the {days} days before",
+    vs_year: "vs the same days a year earlier",
+    previous_period: "Previous period",
+    year_before: "A year earlier",
     // editor
     entry: "Site",
     title: "Title",
     period: "Chart period",
     chart_type: "Chart type",
+    compare: "Compare with",
+    none: "Nothing",
     bar: "Bars",
     line: "Lines",
     show_chart: "Show the chart",
@@ -34,6 +40,8 @@ const STRINGS = {
     period_helper: "Days shown in the chart.",
     chart_type_helper: "Bars stack pageviews behind visitors; lines show both curves.",
     max_items_helper: "Posts and referrers listed, from 1 to 20.",
+    compare_helper:
+      "Totals of the chart period with their change, and the earlier period drawn as dashed lines. \"A year earlier\" uses the same weekdays, 52 weeks before.",
   },
   fr: {
     today: "Aujourd'hui",
@@ -50,10 +58,16 @@ const STRINGS = {
     loading: "Chargement…",
     change: "par rapport à la période précédente",
     chart_title: "{days} derniers jours",
+    vs_previous: "par rapport aux {days} jours précédents",
+    vs_year: "par rapport aux mêmes jours un an plus tôt",
+    previous_period: "Période précédente",
+    year_before: "Un an plus tôt",
     entry: "Site",
     title: "Titre",
     period: "Période du graphique",
     chart_type: "Type de graphique",
+    compare: "Comparer avec",
+    none: "Rien",
     bar: "Barres",
     line: "Courbes",
     show_chart: "Afficher le graphique",
@@ -67,6 +81,8 @@ const STRINGS = {
     period_helper: "Jours affichés dans le graphique.",
     chart_type_helper: "Les barres superposent pages vues et visiteurs ; les courbes montrent les deux.",
     max_items_helper: "Articles et référents listés, de 1 à 20.",
+    compare_helper:
+      "Totaux de la période du graphique avec leur évolution, et la période antérieure en pointillés. « Un an plus tôt » prend les mêmes jours de la semaine, 52 semaines avant.",
   },
 } as const;
 

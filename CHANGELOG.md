@@ -2,6 +2,15 @@
 
 **English** · [Français](CHANGELOG.fr.md)
 
+## 0.4.0
+
+- Period comparison in the card: totals of the chart period with their
+  change, and the earlier period as dashed lines in the chart and the
+  tooltip. New `compare` option: `previous` (default), `year` (same weekdays,
+  52 weeks earlier) or `none`, also in the visual editor.
+- The `koko_analytics/stats` websocket command takes `compare` and returns
+  `previous_days`; days without visits are filled with zeros.
+
 ## 0.3.0
 
 - New `koko_analytics.get_stats` action: statistics of a site over any

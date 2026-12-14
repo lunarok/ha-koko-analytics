@@ -59,6 +59,10 @@ Koko Analytics plugin. Domain: `koko_analytics`.
 - The card reads live values from the sensors and the daily series from the
   `koko_analytics/stats` websocket command, which also maps statistic keys
   to entity ids. `koko_analytics/entries` feeds the editor.
+- Period comparison: `koko_analytics/stats` takes `compare` (`previous` or
+  `year`, which is 52 weeks earlier to keep weekdays) and returns
+  `previous_days`, zero-filled to the same length as `days`. Ranges that end
+  before today are cached in `hass.data` (they never change).
 - Card commands: `cd frontend && npm ci && npm run typecheck && npm test &&
   npm run build`.
 

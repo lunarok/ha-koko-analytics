@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) · **Français**
 
+## 0.4.0
+
+- Comparaison de périodes dans la carte : totaux de la période du graphique
+  avec leur évolution, et la période antérieure en pointillés dans le
+  graphique et l'infobulle. Nouvelle option `compare` : `previous` (par
+  défaut), `year` (mêmes jours de la semaine, 52 semaines plus tôt) ou `none`,
+  aussi dans l'éditeur visuel.
+- La commande websocket `koko_analytics/stats` accepte `compare` et renvoie
+  `previous_days` ; les jours sans visite valent zéro.
+
 ## 0.3.0
 
 - Nouvelle action `koko_analytics.get_stats` : statistiques d'un site sur une

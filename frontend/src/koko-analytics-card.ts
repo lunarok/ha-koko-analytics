@@ -3,6 +3,7 @@ import "./chart";
 import "./editor";
 import { formatNumber, localize, type StringKey } from "./localize";
 import type {
+  DayStats,
   HomeAssistant,
   KokoCardConfig,
   PostItem,
@@ -14,6 +15,7 @@ import type {
 const DEFAULTS = {
   period: 30,
   chart_type: "bar",
+  compare: "previous",
   show_chart: true,
   show_posts: true,
   show_referrers: true,
@@ -76,7 +78,8 @@ export class KokoAnalyticsCard extends LitElement {
     if (!this.hass || !this._config?.entry) return;
     // Refetch the daily series when the config changes or the site updates.
     const today = this._entity("visitors_today");
-    const key = `${this._config.entry}|${this._config.period}|${today?.last_updated ?? ""}`;
+    const { entry, period, compare } = this._config;
+    const key = `${entry}|${period}|${compare}|${today?.last_updated ?? ""}`;
     if (key === this._fetchKey) return;
     this._fetchKey = key;
     this._fetch();
@@ -84,10 +87,12 @@ export class KokoAnalyticsCard extends LitElement {
 
   private async _fetch() {
     try {
+      const compare = this._config!.compare ?? DEFAULTS.compare;
       this._stats = await this.hass!.callWS<SiteStats>({
         type: "koko_analytics/stats",
         entry_id: this._config!.entry,
         days: this._config!.period,
+        ...(compare === "none" ? {} : { compare }),
       });
       this._error = undefined;
     } catch (_err) {
@@ -101,7 +106,10 @@ export class KokoAnalyticsCard extends LitElement {
   }
 
   private _trend(key: string) {
-    const change = this._entity(key)?.attributes.change;
+    return this._change(this._entity(key)?.attributes.change);
+  }
+
+  private _change(change: unknown) {
     if (typeof change !== "number") return nothing;
     const direction = change > 0 ? "up" : change < 0 ? "down" : "flat";
     const arrow = direction === "up" ? "▲" : direction === "down" ? "▼" : "▶";
@@ -127,6 +135,33 @@ export class KokoAnalyticsCard extends LitElement {
         </div>
       </div>
     `;
+  }
+
+  /** Totals of the chart period, versus the earlier period. */
+  private _comparison(period: number) {
+    const stats = this._stats!;
+    const previous = stats.previous_days;
+    if (!stats.compare || !previous?.length) return nothing;
+    const total = (days: DayStats[], key: "visitors" | "pageviews") =>
+      days.reduce((sum, day) => sum + day[key], 0);
+    const figure = (key: "visitors" | "pageviews") => {
+      const current = total(stats.days, key);
+      const before = total(previous, key);
+      const change = before ? Math.round(((current - before) * 1000) / before) / 10 : undefined;
+      return html`<span class="total ${key}">
+        <span class="total-value">${formatNumber(this.hass, current)}</span>
+        ${localize(this.hass, key)} ${this._change(change)}
+        <span class="total-before">(${formatNumber(this.hass, before)})</span>
+      </span>`;
+    };
+    return html`<div class="comparison">
+      ${figure("visitors")} ${figure("pageviews")}
+      <span class="vs"
+        >${localize(this.hass, stats.compare === "year" ? "vs_year" : "vs_previous", {
+          days: period,
+        })}</span
+      >
+    </div>`;
   }
 
   private _list<T extends PostItem | ReferrerItem>(
@@ -193,9 +228,15 @@ export class KokoAnalyticsCard extends LitElement {
               <div class="section-title">
                 ${localize(this.hass, "chart_title", { days: config.period ?? DEFAULTS.period })}
               </div>
+              ${this._comparison(config.period ?? DEFAULTS.period)}
               <koko-analytics-chart
                 .hass=${this.hass}
                 .days=${this._stats.days}
+                .previous=${this._stats.compare ? this._stats.previous_days : null}
+                .previousLabel=${localize(
+                  this.hass,
+                  this._stats.compare === "year" ? "year_before" : "previous_period",
+                )}
                 .type=${config.chart_type ?? DEFAULTS.chart_type}
               ></koko-analytics-chart>
             </div>`
@@ -312,6 +353,24 @@ export class KokoAnalyticsCard extends LitElement {
       font-weight: 500;
       margin-bottom: 8px;
       color: var(--primary-text-color);
+    }
+    .comparison {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 16px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--secondary-text-color);
+    }
+    .total-value {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--primary-text-color);
+    }
+    .total-before,
+    .vs {
+      font-size: 12px;
     }
     .lists {
       display: grid;

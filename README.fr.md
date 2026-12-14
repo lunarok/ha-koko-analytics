@@ -54,6 +54,11 @@ puis **Koko Analytics**, et choisissez le site dans l'éditeur visuel.
   variation par rapport à la période précédente.
 - Graphique des 7, 30 ou 90 derniers jours, en barres ou en courbes, avec une
   infobulle.
+- Comparaison de périodes : totaux de la période du graphique avec leur
+  évolution, et la période antérieure en pointillés (aussi dans l'infobulle).
+  Comparez avec les jours juste avant, ou avec les mêmes jours un an plus tôt
+  (52 semaines avant, pour garder les mêmes jours de la semaine). Les périodes
+  passées sont lues une fois puis gardées en mémoire.
 - Articles les plus lus et principaux référents, avec un lien vers l'article
   ou le référent.
 - Suit le thème de Home Assistant, mode sombre compris ; en français et en
@@ -65,6 +70,7 @@ entry: 01JEXAMPLEENTRYID       # rempli par l'éditeur visuel
 title: Mon blog                # facultatif, nom du site par défaut
 period: 30                     # 7, 30 ou 90
 chart_type: bar                # bar (barres) ou line (courbes)
+compare: previous              # previous (période précédente), year (un an plus tôt) ou none
 show_chart: true
 show_posts: true
 show_referrers: true
@@ -113,11 +119,6 @@ actions:
         {{ report.totals.visitors }} visiteurs, {{ report.totals.pageviews }} pages vues.
         Articles les plus lus : {{ report.posts | map(attribute='title') | join(', ') }}
 ```
-
-## Feuille de route
-
-- Comparaison de périodes dans la carte.
-- Plusieurs sites dans une même carte.
 
 ## Prérequis
 

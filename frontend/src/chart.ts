@@ -11,12 +11,17 @@ export class KokoAnalyticsChart extends LitElement {
   static properties = {
     hass: { attribute: false },
     days: { attribute: false },
+    previous: { attribute: false },
+    previousLabel: { attribute: false },
     type: {},
     _hovered: { state: true },
   };
 
   declare hass?: HomeAssistant;
   declare days: DayStats[];
+  /** Earlier period of the same length, drawn as dashed lines. */
+  declare previous?: DayStats[] | null;
+  declare previousLabel?: string;
   declare type: ChartType;
   declare _hovered: number | null;
 
@@ -34,20 +39,24 @@ export class KokoAnalyticsChart extends LitElement {
   protected render() {
     const days = this.days;
     if (!days.length) return nothing;
-    const max = Math.max(1, ...days.map((day) => day.pageviews));
+    const previous = this.previous?.length === days.length ? this.previous : undefined;
+    const max = Math.max(
+      1,
+      ...days.map((day) => day.pageviews),
+      ...(previous ?? []).map((day) => day.pageviews),
+    );
     const step = WIDTH / days.length;
     const barWidth = Math.max(1, step * 0.7);
     const hovered = this._hovered === null ? undefined : days[this._hovered];
+    const hoveredBefore = this._hovered === null ? undefined : previous?.[this._hovered];
+    const points = (series: DayStats[], key: "visitors" | "pageviews") =>
+      series.map((day, i) => `${i * step + step / 2},${this._y(day[key], max)}`).join(" ");
 
     const marks =
       this.type === "line"
         ? svg`
-          <polyline class="pageviews line" points=${days
-            .map((day, i) => `${i * step + step / 2},${this._y(day.pageviews, max)}`)
-            .join(" ")}></polyline>
-          <polyline class="visitors line" points=${days
-            .map((day, i) => `${i * step + step / 2},${this._y(day.visitors, max)}`)
-            .join(" ")}></polyline>`
+          <polyline class="pageviews line" points=${points(days, "pageviews")}></polyline>
+          <polyline class="visitors line" points=${points(days, "visitors")}></polyline>`
         : days.map((day, i) => {
             const x = i * step + (step - barWidth) / 2;
             return svg`
@@ -64,6 +73,11 @@ export class KokoAnalyticsChart extends LitElement {
         <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" role="img">
           <line class="axis" x1="0" x2=${WIDTH} y1=${HEIGHT} y2=${HEIGHT}></line>
           ${marks}
+          ${previous
+            ? svg`
+              <polyline class="pageviews line previous" points=${points(previous, "pageviews")}></polyline>
+              <polyline class="visitors line previous" points=${points(previous, "visitors")}></polyline>`
+            : nothing}
           ${this._hovered === null
             ? nothing
             : svg`<rect class="highlight" x=${this._hovered * step} width=${step}
@@ -85,11 +99,25 @@ export class KokoAnalyticsChart extends LitElement {
                 ${localize(this.hass, "visitors")}</div>
               <div><span class="dot pageviews"></span>${formatNumber(this.hass, hovered.pageviews)}
                 ${localize(this.hass, "pageviews")}</div>
+              ${hoveredBefore
+                ? html`<div class="before">
+                    <div class="date">${formatDate(this.hass, hoveredBefore.date)}</div>
+                    <div><span class="dash visitors"></span>${formatNumber(this.hass, hoveredBefore.visitors)}
+                      ${localize(this.hass, "visitors")}</div>
+                    <div><span class="dash pageviews"></span>${formatNumber(this.hass, hoveredBefore.pageviews)}
+                      ${localize(this.hass, "pageviews")}</div>
+                  </div>`
+                : nothing}
             </div>`
           : nothing}
         <div class="legend">
           <span><span class="dot visitors"></span>${localize(this.hass, "visitors")}</span>
           <span><span class="dot pageviews"></span>${localize(this.hass, "pageviews")}</span>
+          ${previous
+            ? html`<span class="legend-previous"
+                ><span class="dash visitors"></span>${this.previousLabel ?? ""}</span
+              >`
+            : nothing}
         </div>
       </div>
     `;
@@ -134,6 +162,11 @@ export class KokoAnalyticsChart extends LitElement {
     .line.pageviews {
       stroke: var(--koko-pageviews);
     }
+    .line.previous {
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+      opacity: 0.7;
+    }
     .hit {
       fill: transparent;
       cursor: crosshair;
@@ -169,7 +202,8 @@ export class KokoAnalyticsChart extends LitElement {
     }
     .legend {
       display: flex;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 4px 16px;
       margin-top: 6px;
       font-size: 12px;
       color: var(--secondary-text-color);
@@ -180,6 +214,26 @@ export class KokoAnalyticsChart extends LitElement {
       height: 8px;
       border-radius: 50%;
       margin-right: 6px;
+    }
+    .tooltip .before {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--divider-color, #e0e0e0);
+      color: var(--secondary-text-color);
+    }
+    .dash {
+      display: inline-block;
+      width: 12px;
+      height: 0;
+      margin: 0 6px 3px 0;
+      border-top: 2px dashed;
+      vertical-align: middle;
+    }
+    .dash.visitors {
+      border-color: var(--koko-visitors);
+    }
+    .dash.pageviews {
+      border-color: var(--koko-pageviews);
     }
     .dot.visitors {
       background: var(--koko-visitors);

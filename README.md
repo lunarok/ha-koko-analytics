@@ -49,6 +49,10 @@ then choose the site in the visual editor.
 - Visitors and pageviews today, over 7 days and over 30 days, with the
   change versus the previous period.
 - Chart of the last 7, 30 or 90 days, in bars or lines, with a tooltip.
+- Period comparison: totals of the chart period with their change, and the
+  earlier period drawn as dashed lines (also in the tooltip). Compare with the
+  days just before, or with the same days a year earlier (52 weeks before, so
+  that weekdays match). Past periods are read once and kept in memory.
 - Top posts and top referrers, linked to the post or the referrer.
 - Follows the Home Assistant theme, dark mode included; English and French.
 
@@ -58,6 +62,7 @@ entry: 01JEXAMPLEENTRYID       # set by the visual editor
 title: My blog                 # optional, defaults to the site name
 period: 30                     # 7, 30 or 90
 chart_type: bar                # bar or line
+compare: previous              # previous, year or none
 show_chart: true
 show_posts: true
 show_referrers: true
@@ -105,11 +110,6 @@ actions:
         {{ report.totals.visitors }} visitors, {{ report.totals.pageviews }} pageviews.
         Top posts: {{ report.posts | map(attribute='title') | join(', ') }}
 ```
-
-## Roadmap
-
-- Period comparison in the card.
-- Several sites in one card.
 
 ## Requirements
 
