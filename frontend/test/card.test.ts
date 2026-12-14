@@ -59,7 +59,18 @@ function makeHass(language = "en", lastHour = "12"): HomeAssistant {
     language,
     locale: { language },
     callWS: vi.fn(async (msg: Record<string, unknown>) => {
-      if (msg.type === "koko_analytics/stats") return STATS;
+      if (msg.type === "koko_analytics/stats") {
+        if (!msg.compare) return STATS;
+        return {
+          ...STATS,
+          compare: msg.compare,
+          previous_days: STATS.days.map((day) => ({
+            date: day.date.replace("2026", "2025"),
+            visitors: 10,
+            pageviews: day.pageviews,
+          })),
+        };
+      }
       return [{ entry_id: "abc", title: "Example Blog" }];
     }) as HomeAssistant["callWS"],
   };
@@ -92,6 +103,7 @@ describe("koko-analytics-card", () => {
       type: "koko_analytics/stats",
       entry_id: "abc",
       days: 30,
+      compare: "previous",
     });
     expect(root.querySelector(".title")?.textContent).toBe("Example Blog");
     expect(root.querySelector(".live")?.classList.contains("active")).toBe(true);
@@ -120,8 +132,45 @@ describe("koko-analytics-card", () => {
     expect(tooltip).toContain("60 pageviews");
   });
 
+  it("compares the period with the one before", async () => {
+    const { root, chart } = await mount({});
+    const comparison = root.querySelector(".comparison")!.textContent!.replace(/\s+/g, " ");
+    // 465 visitors now, 300 before: +55 %. Pageviews are equal.
+    expect(comparison).toContain("465 visitors ▲ +55 % (300)");
+    expect(comparison).toContain("930 pageviews ▶ 0 % (930)");
+    expect(comparison).toContain("vs the 30 days before");
+    const svgRoot = chart!.shadowRoot!;
+    expect(svgRoot.querySelectorAll("polyline.previous")).toHaveLength(2);
+    expect(svgRoot.querySelector(".legend")!.textContent).toContain("Previous period");
+    svgRoot.querySelectorAll("rect.hit")[0].dispatchEvent(new Event("mouseenter"));
+    await chart!.updateComplete;
+    expect(svgRoot.querySelector(".tooltip .before")!.textContent!.replace(/\s+/g, " ")).toContain(
+      "10 visitors",
+    );
+  });
+
+  it("compares with a year earlier, in French", async () => {
+    const { root, hass, chart } = await mount({ compare: "year" }, makeHass("fr"));
+    expect(hass.callWS).toHaveBeenCalledWith(expect.objectContaining({ compare: "year" }));
+    expect(root.querySelector(".comparison")!.textContent).toContain(
+      "par rapport aux mêmes jours un an plus tôt",
+    );
+    expect(chart!.shadowRoot!.querySelector(".legend")!.textContent).toContain("Un an plus tôt");
+  });
+
+  it("can turn the comparison off", async () => {
+    const { root, hass, chart } = await mount({ compare: "none" });
+    expect(hass.callWS).toHaveBeenCalledWith({
+      type: "koko_analytics/stats",
+      entry_id: "abc",
+      days: 30,
+    });
+    expect(root.querySelector(".comparison")).toBeNull();
+    expect(chart!.shadowRoot!.querySelectorAll("polyline.previous")).toHaveLength(0);
+  });
+
   it("draws lines when asked", async () => {
-    const { chart } = await mount({ chart_type: "line" });
+    const { chart } = await mount({ chart_type: "line", compare: "none" });
     expect(chart!.shadowRoot!.querySelectorAll("polyline")).toHaveLength(2);
     expect(chart!.shadowRoot!.querySelectorAll("rect.bar")).toHaveLength(0);
   });
@@ -186,6 +235,8 @@ describe("koko-analytics-card-editor", () => {
     expect(form.computeLabel({ name: "period" })).toBe("Période du graphique");
     expect(form.computeHelper({ name: "title" })).toBe("Laisser vide pour utiliser le nom du site.");
     expect(form.computeHelper({ name: "show_chart" })).toBeUndefined();
+    expect(form.computeLabel({ name: "compare" })).toBe("Comparer avec");
+    expect(form.computeHelper({ name: "compare" })).toContain("52 semaines");
     expect(form.schema[0].selector!.select!.options[0].label).toBe("Example Blog");
   });
 });

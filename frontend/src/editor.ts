@@ -7,6 +7,7 @@ const HELPERS = new Set([
   "title_helper",
   "period_helper",
   "chart_type_helper",
+  "compare_helper",
   "max_items_helper",
 ]);
 
@@ -78,6 +79,21 @@ export class KokoAnalyticsCardEditor extends LitElement {
           },
         ],
       },
+      {
+        name: "compare",
+        selector: {
+          select: {
+            mode: "dropdown",
+            options: (
+              [
+                ["previous", "previous_period"],
+                ["year", "year_before"],
+                ["none", "none"],
+              ] as const
+            ).map(([value, label]) => ({ value, label: localize(this.hass, label) })),
+          },
+        },
+      },
       { name: "show_chart", selector: { boolean: {} } },
       { name: "show_posts", selector: { boolean: {} } },
       { name: "show_referrers", selector: { boolean: {} } },
@@ -90,6 +106,7 @@ export class KokoAnalyticsCardEditor extends LitElement {
     const data = {
       period: "30",
       chart_type: "bar",
+      compare: "previous",
       show_chart: true,
       show_posts: true,
       show_referrers: true,

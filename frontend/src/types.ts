@@ -14,6 +14,7 @@ export interface HomeAssistant {
 
 export type Period = 7 | 30 | 90;
 export type ChartType = "bar" | "line";
+export type Compare = "none" | "previous" | "year";
 
 export interface KokoCardConfig {
   type: string;
@@ -21,6 +22,7 @@ export interface KokoCardConfig {
   title?: string;
   period?: Period;
   chart_type?: ChartType;
+  compare?: Compare;
   show_chart?: boolean;
   show_posts?: boolean;
   show_referrers?: boolean;
@@ -38,6 +40,8 @@ export interface SiteStats {
   url: string;
   site_date: string;
   days: DayStats[];
+  compare?: "previous" | "year" | null;
+  previous_days?: DayStats[] | null;
   entities: Record<string, string>;
 }
 
