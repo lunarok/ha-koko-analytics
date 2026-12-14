@@ -70,7 +70,8 @@ export class KokoAnalyticsChart extends LitElement {
 
     return html`
       <div class="chart" @mouseleave=${() => (this._hovered = null)}>
-        <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" role="img">
+        <svg viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" role="img"
+          aria-label=${localize(this.hass, "chart_label")}>
           <line class="axis" x1="0" x2=${WIDTH} y1=${HEIGHT} y2=${HEIGHT}></line>
           ${marks}
           ${previous

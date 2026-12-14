@@ -30,7 +30,7 @@ Koko Analytics plugin. Domain: `koko_analytics`.
     with `translations/fr.json` complete (`tests/test_translations.py`),
     including config-flow `data_description`, action fields and errors;
     every card and editor label and helper is in `frontend/src/localize.ts`
-    in `en` and `fr`.
+    in `en` and `fr` (`frontend/test/localize.test.ts`).
 
 ## Koko Analytics API
 

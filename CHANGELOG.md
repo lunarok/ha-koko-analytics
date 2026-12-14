@@ -2,6 +2,16 @@
 
 **English** · [Français](CHANGELOG.fr.md)
 
+## 1.0.0
+
+First stable version: the roadmap is complete.
+
+- README: troubleshooting, known limitations and removal sections, in
+  English and French.
+- Card: the chart has a translated accessible label.
+- A test checks that every card and editor string has a French translation
+  with the same placeholders.
+
 ## 0.4.0
 
 - Period comparison in the card: totals of the chart period with their

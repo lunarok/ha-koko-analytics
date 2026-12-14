@@ -1,6 +1,6 @@
 import type { HomeAssistant } from "./types";
 
-const STRINGS = {
+export const STRINGS = {
   en: {
     today: "Today",
     days_7: "7 days",
@@ -16,6 +16,7 @@ const STRINGS = {
     loading: "Loading…",
     change: "vs previous period",
     chart_title: "Last {days} days",
+    chart_label: "Visitors and pageviews per day",
     vs_previous: "vs the {days} days before",
     vs_year: "vs the same days a year earlier",
     previous_period: "Previous period",
@@ -58,6 +59,7 @@ const STRINGS = {
     loading: "Chargement…",
     change: "par rapport à la période précédente",
     chart_title: "{days} derniers jours",
+    chart_label: "Visiteurs et pages vues par jour",
     vs_previous: "par rapport aux {days} jours précédents",
     vs_year: "par rapport aux mêmes jours un an plus tôt",
     previous_period: "Période précédente",
