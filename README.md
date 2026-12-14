@@ -130,6 +130,42 @@ actions:
    integration → Koko Analytics* and enter the site URL
    (`https://example.com`), the username and the application password.
 
+## Troubleshooting
+
+| Message | What to check |
+|---|---|
+| Cannot reach the site | The URL, and that the site is online from Home Assistant. |
+| The WordPress REST API is disabled or blocked | `/wp-json` must answer: a security plugin or the web server may block it. |
+| Koko Analytics is not installed or not active | The plugin is active on that site. |
+| Koko Analytics is too old | Update the plugin to 2.0 or later. |
+| Username or application password refused | Use an application password, not the login password. When it is revoked later, Home Assistant asks for a new one. |
+| This account cannot view the statistics | Give the account the `view_koko_analytics` capability, or use an administrator. |
+
+- *Settings → Devices & services → Koko Analytics → ⋮ → Download
+  diagnostics* gives the site's state without the username and password.
+- The **Connection** sensor turns off when the site stops answering; the
+  other sensors become unavailable until it answers again.
+- If the card does not show up after an update, refresh the browser
+  (Ctrl+F5, or clear the cache of the companion app).
+
+## Known limitations
+
+- Units stay in English (see above).
+- Today is a day in progress: comparisons that include today are a little
+  low early in the day. The sensors and the card compare the same way.
+- Koko Analytics caches its answers for 60 seconds, so updates faster than
+  one minute are not offered.
+- Top posts and top referrers cover the last 7 days.
+
+## Removal
+
+1. Remove the card from your dashboards.
+2. *Settings → Devices & services → Koko Analytics → ⋮ → Delete*, for each
+   site.
+3. In HACS, remove **Koko Analytics**, then restart Home Assistant.
+4. In WordPress, revoke the application password: *Users → Profile →
+   Application passwords*.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/lunarok/ha-koko-analytics/releases).

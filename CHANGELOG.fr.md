@@ -2,6 +2,16 @@
 
 [English](CHANGELOG.md) · **Français**
 
+## 1.0.0
+
+Première version stable : la feuille de route est terminée.
+
+- README : sections dépannage, limites connues et désinstallation, en anglais
+  et en français.
+- Carte : le graphique a un libellé d'accessibilité traduit.
+- Un test vérifie que chaque texte de la carte et de l'éditeur a sa
+  traduction française, avec les mêmes variables.
+
 ## 0.4.0
 
 - Comparaison de périodes dans la carte : totaux de la période du graphique

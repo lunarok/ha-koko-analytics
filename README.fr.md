@@ -33,12 +33,12 @@ par site, configuré depuis l'interface.
 Les listes `posts` et `referrers` ne sont pas enregistrées dans la base de
 l'historique (recorder).
 
-**Options :** fréquence de mise à jour (1 à 60 minutes) et nombre d'articles
-et de référents gardés (1 à 100, 10 par défaut).
-
 Home Assistant affiche les unités (`visitors`, `pageviews`) en anglais, quelle
 que soit la langue : c'est un choix de Home Assistant pour garder des
 statistiques stables.
+
+**Options :** fréquence de mise à jour (1 à 60 minutes) et nombre d'articles
+et de référents gardés (1 à 100, 10 par défaut).
 
 ## Carte Lovelace
 
@@ -140,6 +140,45 @@ actions:
    Ajouter une intégration → Koko Analytics* et saisissez l'adresse du site
    (`https://example.com`), le nom d'utilisateur et le mot de passe
    d'application.
+
+## Dépannage
+
+| Message | À vérifier |
+|---|---|
+| Site injoignable | L'adresse, et que le site est en ligne depuis Home Assistant. |
+| L'API REST WordPress est désactivée ou bloquée | `/wp-json` doit répondre : une extension de sécurité ou le serveur web peut la bloquer. |
+| Koko Analytics n'est pas installé ou pas activé | L'extension est active sur ce site. |
+| Koko Analytics est trop ancien | Mettez l'extension à jour en 2.0 ou plus récent. |
+| Nom d'utilisateur ou mot de passe d'application refusé | Utilisez un mot de passe d'application, pas celui de connexion. S'il est révoqué plus tard, Home Assistant en demande un nouveau. |
+| Ce compte ne peut pas voir les statistiques | Donnez au compte la capacité `view_koko_analytics`, ou utilisez un administrateur. |
+
+- *Paramètres → Appareils et services → Koko Analytics → ⋮ → Télécharger
+  les diagnostics* donne l'état du site sans le nom d'utilisateur ni le mot
+  de passe.
+- Le capteur **Connexion** passe à « Déconnecté » quand le site ne répond
+  plus ; les autres capteurs deviennent indisponibles jusqu'à son retour.
+- Si la carte n'apparaît pas après une mise à jour, rafraîchissez le
+  navigateur (Ctrl+F5, ou videz le cache de l'application mobile).
+
+## Limites connues
+
+- Les unités restent en anglais (voir plus haut).
+- Aujourd'hui est une journée en cours : les comparaisons qui l'incluent sont
+  un peu basses en début de journée. Les capteurs et la carte comparent de la
+  même façon.
+- Koko Analytics garde ses réponses en cache 60 secondes : une mise à jour
+  plus fréquente qu'une fois par minute n'est pas proposée.
+- Les articles les plus lus et les principaux référents portent sur les
+  7 derniers jours.
+
+## Désinstallation
+
+1. Retirez la carte de vos tableaux de bord.
+2. *Paramètres → Appareils et services → Koko Analytics → ⋮ → Supprimer*,
+   pour chaque site.
+3. Dans HACS, supprimez **Koko Analytics**, puis redémarrez Home Assistant.
+4. Dans WordPress, révoquez le mot de passe d'application : *Utilisateurs →
+   Profil → Mots de passe d'application*.
 
 ## Historique des versions
 
