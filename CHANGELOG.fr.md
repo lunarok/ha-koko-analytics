@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md) · **Français**
 
+## 1.0.1
+
+Maintenance uniquement : rien ne change dans l'intégration ni dans la carte.
+
+- Tests : les dépendances suivent les contraintes de Home Assistant, pour
+  qu'une nouvelle version de l'une d'elles ne casse plus la suite de tests.
+
 ## 1.0.0
 
 Première version stable : la feuille de route est terminée.
