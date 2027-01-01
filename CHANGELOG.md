@@ -2,6 +2,13 @@
 
 **English** · [Français](CHANGELOG.fr.md)
 
+## 1.0.1
+
+Maintenance only: nothing changes in the integration or the card.
+
+- Tests: dependencies follow Home Assistant's own constraints, so a new
+  release of one of them no longer breaks the test suite.
+
 ## 1.0.0
 
 First stable version: the roadmap is complete.

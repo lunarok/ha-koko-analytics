@@ -1,3 +1,6 @@
 # Pins Home Assistant 2026.10.4 and its test helpers.
 pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.7
+# Home Assistant's own constraints, so that its dependencies stay on the versions it ships with.
+# Keep the version in this address in step with the Home Assistant version above.
+-c https://raw.githubusercontent.com/home-assistant/core/2026.10.4/homeassistant/package_constraints.txt
